@@ -1,0 +1,2407 @@
+/* ========================================
+   CAR RENTAL SYSTEM
+   BLACK AND GOLD THEME
+======================================== */
+
+:root {
+    --gold: #ffd700;
+    --gold-hover: #ffcc00;
+    --background: #050505;
+    --surface: #111111;
+    --input: #1a1a1a;
+    --text: #ffffff;
+    --muted: #bdbdbd;
+    --border: rgba(255, 215, 0, 0.18);
+}
+
+
+/* ========================================
+   BASE
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    color-scheme: dark;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+img {
+    max-width: 100%;
+}
+
+p {
+    margin: 10px 0;
+    color: var(--muted);
+}
+
+small {
+    color: var(--muted);
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+header {
+    background: #000;
+    padding: 22px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+header a {
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+header span {
+    color: #ddd;
+    font-size: 15px;
+}
+
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 85px);
+}
+
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+nav {
+    width: 250px;
+    flex-shrink: 0;
+    background: #000;
+    padding: 28px 20px;
+    border-right: 2px solid var(--gold);
+}
+
+nav small {
+    display: block;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+nav a {
+    display: block;
+    color: #ddd;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+}
+
+nav a:hover,
+nav a.selected {
+    background: var(--gold);
+    color: #000;
+    font-weight: 700;
+}
+
+nav form {
+    margin-top: 35px;
+}
+
+nav button {
+    width: 100%;
+}
+
+.sidebar-logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.sidebar-logo-image {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 40px;
+}
+
+h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.gold-text {
+    color: var(--gold);
+}
+
+
+/* ========================================
+   DASHBOARD CARDS
+======================================== */
+
+.cards {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(245px, 1fr));
+    gap: 24px;
+    margin-top: 25px;
+}
+
+article,
+details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    transition: 0.3s;
+}
+
+.cards article {
+    margin-bottom: 0;
+}
+
+article:hover {
+    border-color: rgba(255, 215, 0, 0.6);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.06);
+}
+
+.cards article > small {
+    display: block;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.cards article > small + h2 {
+    color: var(--gold);
+    font-size: 42px;
+    font-weight: 800;
+}
+
+article strong {
+    color: var(--gold);
+    font-size: 19px;
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+button {
+    background: var(--gold);
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 22px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 5px 0;
+}
+
+button:hover {
+    background: var(--gold-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(255, 215, 0, 0.12);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+[data-carousel]:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   FORMS
+======================================== */
+
+form {
+    margin: 12px 0;
+}
+
+label {
+    display: block;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 12px 0;
+}
+
+input,
+select,
+textarea {
+    background: var(--input);
+    color: #fff;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 15px;
+    outline: none;
+    max-width: 100%;
+    margin: 5px 0;
+    transition: 0.3s;
+}
+
+label input,
+label select,
+label textarea {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.08);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #888;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+}
+
+input::file-selector-button {
+    background: var(--gold);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-right: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   LOGIN AND REGISTRATION
+======================================== */
+
+body.guest {
+    background: linear-gradient(
+        135deg,
+        #0a0a0a,
+        #1a1a1a,
+        #111111
+    );
+}
+
+.guest .layout {
+    min-height: 100vh;
+}
+
+.guest main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.auth {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 28px;
+    padding: 40px;
+    margin: 20px auto;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.auth-logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.auth h1 {
+    font-size: 38px;
+    line-height: 1.1;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.auth h2 {
+    font-size: 22px;
+    color: var(--gold);
+    margin: 20px 0;
+}
+
+.auth-subtitle {
+    color: #bdbdbd;
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.auth label {
+    text-align: left;
+    color: #ddd;
+}
+
+.auth input {
+    width: 100%;
+    padding: 16px;
+    background: #2b2b2b;
+    border-radius: 16px;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.auth button {
+    width: 100%;
+    padding: 16px;
+    font-size: 17px;
+    border-radius: 16px;
+    margin-top: 15px;
+}
+
+.auth p {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.auth a {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+
+/* ========================================
+   SEARCH AND FILTERS
+======================================== */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.filters input,
+.filters select {
+    flex: 1;
+    min-width: 140px;
+}
+
+.filters label {
+    flex: 1;
+    margin: 0;
+}
+
+.filters button {
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   GENERAL CAR LISTINGS
+======================================== */
+
+.cars {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.car {
+    min-width: 0;
+}
+
+.photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #181818;
+    padding: 10px;
+    border-radius: 16px;
+    margin-bottom: 15px;
+}
+
+.photos img {
+    width: 140px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    background: #181818;
+    color: #999;
+    border: 1px dashed #444;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+
+/* ========================================
+   BROWSE CARS GRID
+======================================== */
+
+.browse-car-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 25px;
+    align-items: start;
+}
+
+.browse-car-card {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+}
+
+.browse-car-card h2 {
+    font-size: 22px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.browse-car-card p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.browse-car-card strong {
+    display: block;
+    color: var(--gold);
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.browse-car-card form button {
+    width: 100%;
+}
+
+.view-car-button {
+    width: 100%;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.view-car-button:hover {
+    background: var(--input);
+    color: var(--gold);
+}
+
+
+/* ========================================
+   CAR PHOTO CAROUSEL
+======================================== */
+
+.car-carousel {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    background: var(--input);
+    border-radius: 14px;
+    overflow: hidden;
+    padding: 0;
+    margin-bottom: 16px;
+}
+
+.car-carousel .carousel-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 220px;
+    object-fit: contain;
+    margin: 0;
+}
+
+.car-carousel .carousel-image[hidden] {
+    display: none !important;
+}
+
+
+/* CAROUSEL ARROWS */
+
+.car-carousel .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.car-carousel .carousel-arrow:hover {
+    background: var(--gold);
+    color: #000;
+    transform: translateY(-50%);
+}
+
+.car-carousel .carousel-arrow:active {
+    transform: translateY(-50%);
+}
+
+.car-carousel .prev {
+    left: 8px;
+}
+
+.car-carousel .next {
+    right: 8px;
+}
+
+
+/* PHOTO COUNTER */
+
+.car-carousel .carousel-count {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 12px;
+    z-index: 2;
+}
+
+
+/* ========================================
+   VIEW CAR DETAILS WINDOW
+======================================== */
+
+.car-details-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(680px, 92vw);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 24px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--gold);
+    border-radius: 24px;
+}
+
+.car-details-dialog:not([open]) {
+    display: none;
+}
+
+.car-details-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.car-details-dialog h2 {
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.car-details-dialog .carousel-image {
+    height: clamp(180px, 45vh, 420px);
+}
+
+.car-details-dialog p {
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+.car-details-close {
+    float: right;
+    padding: 4px 14px;
+    margin: 0 0 10px 10px;
+    font-size: 22px;
+}
+
+
+/* ========================================
+   PHOTO UPLOAD PREVIEW
+======================================== */
+
+.photo-preview-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.photo-preview-item {
+    position: relative;
+    width: 140px;
+}
+
+.photo-preview-item img {
+    width: 140px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.photo-preview-item button {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: #a82020;
+    color: white;
+    border-radius: 50%;
+}
+
+.photo-preview-item button:hover {
+    background: #d32f2f;
+}
+
+#car-photo-count {
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+
+/* ========================================
+   PHOTO UPDATE OPTIONS
+======================================== */
+
+.photo-update-options {
+    border: 1px solid #514500;
+    border-radius: 14px;
+    background: #191919;
+    padding: 18px 20px;
+    margin: 20px 0;
+}
+
+.photo-update-options legend {
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 0 8px;
+}
+
+.photo-update-options label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    font-weight: 500;
+    margin: 12px 0;
+    cursor: pointer;
+}
+
+.photo-update-options input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--gold);
+    cursor: pointer;
+}
+
+.photo-update-options p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 12px 0 0;
+}
+
+
+/* ========================================
+   EXISTING PHOTO MANAGEMENT
+======================================== */
+
+.existing-photo-grid {
+    margin: 12px 0 20px;
+}
+
+.existing-photo-item {
+    width: 150px;
+    padding: 8px;
+    margin: 0;
+    border: 1px solid #444;
+    background: #191919;
+    border-radius: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: 0.2s ease;
+}
+
+.existing-photo-item:hover {
+    border-color: var(--gold);
+}
+
+.existing-photo-item img {
+    display: block;
+    width: 100%;
+    height: 100px;
+    object-fit: contain;
+    background: #222;
+    border-radius: 8px;
+}
+
+.existing-photo-item span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.existing-photo-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--gold);
+    cursor: pointer;
+}
+
+.existing-photo-item.marked-for-removal {
+    background: rgba(168, 32, 32, 0.15);
+    border-color: #d84a4a;
+}
+
+.existing-photo-item.marked-for-removal img {
+    opacity: 0.45;
+}
+
+.existing-photo-item.marked-for-removal span {
+    color: #ff9999;
+}
+
+#photo-update-message {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 16px 0;
+}
+
+
+/* ========================================
+   BOOKING CARDS
+======================================== */
+
+.booking {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 270px) 1fr;
+    gap: 25px;
+    align-items: start;
+    padding: 25px;
+}
+
+.booking h2 {
+    margin-top: 0;
+    font-size: 27px;
+}
+
+.booking p {
+    font-size: 15px;
+    margin: 8px 0;
+}
+
+.booking form {
+    margin-top: 18px;
+}
+
+.booking .car-carousel .carousel-image {
+    height: 180px;
+}
+
+
+/* ========================================
+   STATUS AND NOTIFICATIONS
+======================================== */
+
+.status {
+    display: inline-block;
+    padding: 7px 16px;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    color: var(--gold);
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.error {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.success {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(34, 197, 94, 0.12);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.guest .error,
+.guest .success {
+    max-width: 440px;
+}
+
+
+/* ========================================
+   MANAGE CARS AND USERS
+======================================== */
+
+summary {
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+details[open] summary {
+    margin-bottom: 20px;
+}
+
+article > a {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+
+/* ========================================
+   TABLES
+======================================== */
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #111;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+th {
+    background: #1b1b1b;
+    color: var(--gold);
+    font-size: 14px;
+    text-align: left;
+    padding: 18px;
+}
+
+td {
+    color: #ddd;
+    padding: 18px;
+    border-bottom: 1px solid #252525;
+}
+
+tr:hover td {
+    background: #191919;
+}
+
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+}
+
+
+/* ========================================
+   PAYMENT DESIGN
+======================================== */
+
+.demo-payment {
+    background: #191919;
+    border: 1px solid #514500;
+    border-radius: 18px;
+    padding: 24px;
+    margin: 20px 0;
+    color: var(--text);
+    min-width: 0;
+}
+
+.demo-payment h3 {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.demo-payment p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.demo-amount {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--gold);
+    margin: 12px 0;
+}
+
+.payment-heading {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 24px 0 12px;
+}
+
+
+/* ========================================
+   PAYMENT METHOD CARDS
+======================================== */
+
+.payment-method-grid,
+.payment-type-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+    margin: 14px 0 20px;
+}
+
+.demo-method {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    background: #222222;
+    border: 1px solid #383838;
+    border-radius: 16px;
+    padding: 22px;
+    margin: 0;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.demo-method:hover {
+    border-color: var(--gold);
+    background: #262626;
+    box-shadow:
+        0 5px 20px rgba(255, 215, 0, 0.06);
+}
+
+.demo-method p {
+    margin: 8px 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.payment-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 60px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--gold);
+}
+
+.payment-brand.maya,
+.payment-brand.maribank {
+    color: var(--gold);
+}
+
+.payment-method-amount {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 12px 0;
+}
+
+.demo-method form {
+    width: 100%;
+    margin: auto 0 0;
+    padding-top: 8px;
+}
+
+
+/* ========================================
+   PAYMENT BUTTONS
+======================================== */
+
+.demo-payment button {
+    width: 100%;
+    background: var(--gold);
+    color: #000000;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.2s ease;
+}
+
+.demo-payment button:hover {
+    background: var(--gold-hover);
+}
+
+.demo-payment button:active {
+    transform: translateY(0);
+}
+
+.demo-payment button:disabled {
+    background: #333333;
+    color: #888888;
+    opacity: 1;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* PAYMENT INPUTS */
+
+.demo-payment input:not([type="hidden"]) {
+    width: 100%;
+    background: var(--input);
+    color: var(--text);
+    border: 1px solid #444444;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 8px;
+    box-sizing: border-box;
+}
+
+.demo-payment input:focus {
+    border-color: var(--gold);
+}
+
+
+/* ========================================
+   PAYMENT CHECKOUT DESIGN
+======================================== */
+
+.payment-checkout {
+    width: 100%;
+    min-width: 0;
+}
+
+.payment-checkout [hidden],
+.demo-payment [hidden] {
+    display: none !important;
+}
+
+.booking-payment-summary {
+    background: #191919;
+    border: 1px solid #333333;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 20px 0;
+}
+
+
+/* PAYMENT SUMMARY ROWS */
+
+.checkout-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #333333;
+}
+
+.checkout-summary span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.checkout-summary strong {
+    color: var(--gold);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.checkout-summary:last-child {
+    border-bottom: none;
+}
+
+
+/* ========================================
+   SELECTABLE PAYMENT CARDS
+======================================== */
+
+.payment-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #222222;
+    border: 1px solid #444444;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 0;
+    cursor: pointer;
+    min-width: 0;
+    transition: 0.2s ease;
+}
+
+.payment-choice:hover {
+    border-color: var(--gold);
+    background: #292929;
+}
+
+.payment-choice.selected {
+    border-color: var(--gold);
+    background: #292600;
+    box-shadow:
+        0 0 0 1px rgba(255, 215, 0, 0.2);
+}
+
+.demo-payment .payment-choice input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    margin: 3px 0 0;
+    padding: 0;
+    accent-color: var(--gold);
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.payment-choice span {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 7px;
+}
+
+.payment-choice strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.payment-choice small {
+    color: #bdbdbd;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.payment-choice b {
+    color: var(--gold);
+    font-size: 21px;
+    margin-top: 6px;
+}
+
+.method-choice {
+    min-height: 120px;
+    align-items: center;
+}
+
+.method-choice span {
+    text-align: center;
+}
+
+.method-choice .payment-brand {
+    color: var(--gold);
+    font-size: 26px;
+    font-weight: 800;
+    min-height: auto;
+    margin: 8px 0;
+}
+
+
+/* ========================================
+   PAYMENT REVIEW
+======================================== */
+
+[data-payment-review] {
+    background: #202020;
+    border: 1px solid #444444;
+    border-radius: 16px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+[data-payment-review] h3 {
+    margin-bottom: 18px;
+}
+
+[data-payment-review] p {
+    margin: 18px 0;
+}
+
+.demo-payment .payment-back-button {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.demo-payment .payment-back-button:hover {
+    background: #292929;
+    color: var(--gold);
+}
+
+
+/* ========================================
+   CASHIER APPROVE AND REJECT BUTTONS
+======================================== */
+
+.cashier-payment-actions {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.cashier-payment-actions form {
+    margin: 0;
+}
+
+.cashier-payment-actions button {
+    width: 100%;
+    margin: 0;
+}
+
+.demo-payment .demo-reject-button {
+    background: #a82020;
+    color: #ffffff;
+}
+
+.demo-payment .demo-reject-button:hover {
+    background: #c52a2a;
+}
+
+
+/* REJECTED PAYMENT MESSAGE */
+
+.demo-rejected {
+    color: #ff7777 !important;
+    font-weight: 600;
+}
+
+
+/* REJECTION REASON PANEL */
+
+[data-rejection-panel] {
+    padding: 18px;
+    background: #222222;
+    border: 1px solid #633333;
+    border-radius: 14px;
+    margin-top: 18px;
+}
+
+
+/* SMALL SIMULATION INDICATOR */
+
+.demo-payment .payment-footnote {
+    color: #999999;
+    font-size: 11px;
+    text-align: center;
+    margin: 18px 0 0;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+
+/* TABLET: TWO CARS PER ROW */
+
+@media (max-width: 1200px) {
+
+    .browse-car-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 1000px) {
+
+    nav {
+        width: 210px;
+        padding: 22px 15px;
+    }
+
+    main {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .cards {
+        grid-template-columns:
+            repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+}
+
+
+/* MOBILE: ONE CAR PER ROW */
+
+@media (max-width: 760px) {
+
+    .browse-car-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .browse-car-card {
+        max-width: 480px;
+        width: 100%;
+        justify-self: center;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 18px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    header a {
+        font-size: 20px;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    nav {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid var(--gold);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 15px;
+    }
+
+    nav small {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 10px 12px;
+        margin: 0;
+    }
+
+    nav form {
+        margin: 0;
+    }
+
+    nav button {
+        padding: 10px 12px;
+        margin: 0;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .booking {
+        display: block;
+    }
+
+    .booking .photos,
+    .booking .car-carousel {
+        margin-bottom: 20px;
+    }
+
+    .auth {
+        padding: 28px;
+    }
+
+    .auth h1 {
+        font-size: 32px;
+    }
+
+    .filters {
+        padding: 18px;
+    }
+
+    .filters input,
+    .filters select,
+    .filters label {
+        width: 100%;
+    }
+
+    .photo-update-options {
+        padding: 14px;
+    }
+
+    .existing-photo-item {
+        width: 130px;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .payment-type-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-method-grid {
+        gap: 10px;
+    }
+
+    .payment-choice {
+        padding: 12px;
+    }
+
+    .method-choice .payment-brand {
+        font-size: 21px;
+    }
+
+    .checkout-summary {
+        gap: 10px;
+    }
+
+    .checkout-summary span {
+        font-size: 12px;
+    }
+
+    .checkout-summary strong {
+        font-size: 14px;
+    }
+
+    .cashier-payment-actions {
+        grid-template-columns: 1fr;
+    }
+
+    [data-payment-review] {
+        padding: 16px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .demo-payment {
+        padding: 16px;
+    }
+
+    .demo-amount {
+        font-size: 26px;
+    }
+
+    .demo-method {
+        padding: 14px 10px;
+    }
+
+    .payment-brand {
+        font-size: 21px;
+        min-height: 45px;
+    }
+
+    .payment-method-amount {
+        font-size: 18px;
+    }
+
+    .demo-payment button {
+        font-size: 12px;
+        padding: 12px 8px;
+    }
+
+}
+
+
+@media (max-width: 360px) {
+
+    .payment-method-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-preview-item {
+        width: 120px;
+    }
+
+    .existing-photo-item {
+        width: 120px;
+    }
+
+}
+
+
+/* ========================================
+   PRINT RECEIPTS AND REPORTS
+======================================== */
+
+@media print {
+
+    body {
+        background: #fff;
+        color: #000;
+        color-scheme: light;
+    }
+
+    header,
+    nav,
+    button,
+    form,
+    a,
+    .filters,
+    .carousel-arrow,
+    .carousel-count,
+    .car-details-dialog {
+        display: none !important;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    main {
+        padding: 0;
+    }
+
+    article {
+        background: #fff;
+        color: #000;
+        border: 1px solid #ccc;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    h1,
+    h2,
+    p,
+    small,
+    strong,
+    article strong {
+        color: #000 !important;
+    }
+
+}
+
+@media screen {
+
+    /* ========================================
+       FORM INPUTS
+    ======================================== */
+
+    body.portal main input:not([type="hidden"])
+    :not([type="radio"]) {
+        max-width: 100%;
+    }
+
+    body.portal main input:is(
+        [type="text"],
+        [type="email"],
+        [type="password"],
+        [type="number"],
+        [type="date"],
+        [type="search"],
+        [type="tel"]
+    ),
+    body.portal main select {
+        min-width: 0;
+        min-height: 44px;
+        max-width: 100%;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+    body.portal main textarea {
+        max-width: 100%;
+        min-height: 100px;
+        border-radius: 10px;
+        resize: vertical;
+        font-size: 14px;
+    }
+
+    body.portal main input::placeholder,
+    body.portal main textarea::placeholder {
+        color: #999999;
+    }
+
+    body.portal main input[type="radio"],
+    body.portal main input[type="checkbox"] {
+        accent-color: var(--gold);
+    }
+
+
+    /* ========================================
+       FILTER FORMS
+    ======================================== */
+
+    body.portal .filters {
+        gap: 16px;
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    body.portal .filters label {
+        min-width: 140px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    body.portal .filters input,
+    body.portal .filters select {
+        max-width: 100%;
+        min-height: 44px;
+    }
+
+    body.portal .filters button {
+        min-height: 44px;
+        border-radius: 10px;
+    }
+
+
+    /* ========================================
+       CUSTOMER CAR CARDS
+    ======================================== */
+
+    body.portal .browse-car-grid {
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    body.portal article.browse-car-card {
+        min-width: 0;
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    body.portal .browse-car-card h2 {
+        font-size: 21px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+    body.portal .browse-car-card p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    body.portal .browse-car-card
+    .browse-car-specifications {
+        overflow-wrap: anywhere;
+    }
+
+    body.portal .browse-car-card
+    .car-carousel {
+        border-radius: 12px;
+        background: #191919;
+    }
+
+    body.portal .browse-car-card
+    .carousel-image {
+        width: 100%;
+        height: 220px;
+        object-fit: contain;
+    }
+
+    body.portal .browse-car-card
+    .view-car-button,
+    body.portal .browse-car-card
+    .reserve-car-button {
+        min-height: 44px;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+
+    /* ========================================
+       ADMIN CAR CARDS
+    ======================================== */
+
+    body.portal .admin-car-grid
+    article.admin-car-card {
+        min-width: 0;
+        border-radius: 16px;
+    }
+
+    body.portal .admin-car-title {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    body.portal .admin-car-title h2 {
+        overflow-wrap: anywhere;
+    }
+
+    body.portal .admin-car-specifications {
+        min-width: 0;
+    }
+
+    body.portal .admin-car-spec {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    body.portal .admin-car-actions button {
+        min-height: 44px;
+        border-radius: 10px;
+    }
+
+
+    /* ========================================
+       CAR PHOTO UPLOADS
+    ======================================== */
+
+    body.portal .vehicle-photo-slot {
+        min-width: 0;
+        border-radius: 12px;
+    }
+
+    body.portal .vehicle-photo-frame {
+        border-radius: 10px;
+    }
+
+    body.portal .vehicle-photo-frame img {
+        object-fit: contain;
+    }
+
+    body.portal .vehicle-photo-filename {
+        overflow-wrap: anywhere;
+    }
+
+    body.portal label.vehicle-photo-button {
+        min-height: 44px;
+        border-radius: 9px;
+    }
+
+
+    /* ========================================
+       CAR DETAILS DIALOG
+    ======================================== */
+
+    body.portal dialog.car-details-dialog {
+        width: min(680px, calc(100% - 32px));
+        max-height: 90vh;
+        max-height: 90dvh;
+        border-radius: 16px;
+        overscroll-behavior: contain;
+    }
+
+    body.portal .car-details-dialog h2 {
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+    body.portal .car-details-dialog
+    .carousel-image {
+        object-fit: contain;
+    }
+
+
+    /* ========================================
+       RESERVATION DIALOG
+    ======================================== */
+
+    body.portal dialog.booking-dialog {
+        max-width: calc(100% - 24px);
+        max-height: 90vh;
+        max-height: 90dvh;
+        border-radius: 16px;
+        overscroll-behavior: contain;
+    }
+
+    body.portal .booking-dialog-header > div {
+        min-width: 0;
+    }
+
+    body.portal .booking-dialog-header h2 {
+        overflow-wrap: anywhere;
+    }
+
+    body.portal .booking-dialog
+    .booking-close {
+        flex-shrink: 0;
+    }
+
+    body.portal .booking-date-grid label {
+        min-width: 0;
+    }
+
+    body.portal .booking-date-grid input {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    body.portal .booking-availability {
+        border-radius: 10px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    body.portal .rental-summary {
+        border-radius: 12px;
+    }
+
+    body.portal .rental-summary-row {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    body.portal .booking-dialog
+    .booking-primary-button,
+    body.portal .booking-dialog
+    .booking-secondary-button {
+        min-height: 44px;
+        border-radius: 10px;
+    }
+
+
+    /* ========================================
+       RESERVATION PAYMENT OPTIONS
+    ======================================== */
+
+    body.portal .reservation-choice-grid {
+        gap: 12px;
+    }
+
+    body.portal .reservation-choice-grid label {
+        min-width: 0;
+        border-radius: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    body.portal .reservation-choice-grid
+    input[type="radio"] {
+        flex-shrink: 0;
+        accent-color: var(--gold);
+    }
+
+
+    /* ========================================
+       ADMIN VEHICLE EDITOR DIALOG
+    ======================================== */
+
+    body.portal dialog.vehicle-modal {
+        max-height: 90vh;
+        max-height: 90dvh;
+        border-radius: 16px;
+        overscroll-behavior: contain;
+    }
+
+    body.portal .vehicle-modal-header h2 {
+        overflow-wrap: anywhere;
+    }
+
+    body.portal .vehicle-modal-footer {
+        flex-wrap: wrap;
+    }
+
+    body.portal .vehicle-details-grid label {
+        min-width: 0;
+    }
+
+
+    /* ========================================
+       PAYMENT INTERFACE
+    ======================================== */
+
+    body.portal .demo-payment {
+        min-width: 0;
+        border-radius: 14px;
+    }
+
+    body.portal .booking-payment-summary {
+        border-radius: 12px;
+    }
+
+    body.portal .payment-type-grid,
+    body.portal .payment-method-grid {
+        gap: 12px;
+    }
+
+    body.portal .payment-choice {
+        min-width: 0;
+        border-radius: 10px;
+    }
+
+    body.portal .payment-choice span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    body.portal .checkout-summary {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    body.portal .demo-payment button {
+        min-height: 44px;
+        border-radius: 10px;
+    }
+
+    body.portal [data-payment-review],
+    body.portal [data-rejection-panel] {
+        border-radius: 12px;
+    }
+
+    body.portal .cashier-payment-actions {
+        gap: 12px;
+    }
+
+    body.portal .cashier-payment-actions form {
+        min-width: 0;
+    }
+
+
+    /* ========================================
+       TABLE READABILITY
+    ======================================== */
+
+    body.portal main table th,
+    body.portal main table td {
+        line-height: 1.5;
+        vertical-align: middle;
+    }
+
+    body.portal main table td {
+        overflow-wrap: anywhere;
+    }
+
+    body.portal .report-table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+    }
+
+
+    /* ========================================
+       TABLET RESPONSIVENESS
+    ======================================== */
+
+    @media (max-width: 1100px) {
+
+        body.portal .browse-car-card
+        .carousel-image {
+            height: 200px;
+        }
+
+        body.portal .filters label {
+            min-width: 130px;
+        }
+
+    }
+
+
+    /* ========================================
+       MOBILE RESPONSIVENESS
+    ======================================== */
+
+    @media (max-width: 700px) {
+
+        body.portal .browse-car-grid {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        body.portal article.browse-car-card {
+            padding: 14px;
+        }
+
+        body.portal .browse-car-card h2 {
+            font-size: 18px;
+        }
+
+        body.portal .browse-car-card
+        .carousel-image {
+            height: 180px;
+        }
+
+        body.portal .filters {
+            padding: 16px;
+            gap: 10px;
+        }
+
+        body.portal .filters label {
+            flex: 1 1 100%;
+            min-width: 0;
+        }
+
+        body.portal .filters input,
+        body.portal .filters select {
+            width: 100%;
+            min-width: 0;
+        }
+
+        body.portal .filters button {
+            width: 100%;
+        }
+
+        body.portal dialog.car-details-dialog {
+            padding: 18px;
+        }
+
+        body.portal .demo-payment {
+            padding: 16px;
+        }
+
+        body.portal .payment-type-grid,
+        body.portal .payment-method-grid {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+        }
+
+        body.portal .cashier-payment-actions {
+            flex-wrap: wrap;
+        }
+
+        body.portal .vehicle-modal-footer {
+            padding: 14px 16px;
+        }
+
+    }
+
+
+    /* ========================================
+       SMALL MOBILE DEVICES
+    ======================================== */
+
+    @media (max-width: 480px) {
+
+        body.portal .browse-car-grid {
+            grid-template-columns: 1fr;
+        }
+
+        body.portal .browse-car-card
+        .carousel-image {
+            height: 220px;
+        }
+
+        body.portal .payment-type-grid {
+            grid-template-columns: 1fr;
+        }
+
+        body.portal .booking-review-actions {
+            grid-template-columns: 1fr;
+        }
+
+        body.portal .vehicle-modal-footer
+        button.vehicle-modal-save,
+        body.portal .vehicle-modal-footer
+        button.vehicle-modal-cancel {
+            flex: 1 1 100%;
+            min-width: 0;
+        }
+
+    }
+
+    @media (max-width: 380px) {
+
+        body.portal .payment-method-grid,
+        body.portal .reservation-choice-grid {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+
+    /* ========================================
+       REDUCED MOTION
+    ======================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        body.portal dialog.vehicle-modal[open] {
+            animation: none;
+        }
+
+        body.portal .browse-car-card,
+        body.portal .admin-car-card,
+        body.portal .payment-choice,
+        body.portal .vehicle-photo-slot {
+            transition: none;
+        }
+
+    }
+
+}
+
+@media screen {
+
+    /* ========================================
+       PROCESSING BUTTON
+    ======================================== */
+
+    .ui-button-processing {
+        cursor: progress !important;
+        transform: none !important;
+        opacity: 0.85;
+    }
+
+    .ui-button-processing:hover {
+        transform: none !important;
+    }
+
+
+    /* ========================================
+       LOADING SPINNER
+    ======================================== */
+
+    button.ui-button-processing::before {
+        content: "";
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        margin-right: 9px;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        vertical-align: -2px;
+        animation: ui-loading-spin 0.8s linear infinite;
+    }
+
+    @keyframes ui-loading-spin {
+
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+
+    }
+
+
+    /* ========================================
+       LOADING STATUS MESSAGE
+    ======================================== */
+
+    .form-loading-message {
+        display: block;
+        flex-basis: 100%;
+        margin-top: 8px;
+        margin-bottom: 5px;
+        color: var(--gold);
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .auth .form-loading-message {
+        text-align: center;
+    }
+
+
+    /* ========================================
+       VEHICLE AVAILABILITY SPINNER
+    ======================================== */
+
+    .booking-availability.checking::before {
+        content: "";
+        display: inline-block;
+        width: 13px;
+        height: 13px;
+        margin-right: 8px;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        vertical-align: -2px;
+        animation: ui-loading-spin 0.8s linear infinite;
+    }
+
+
+    /* ========================================
+       NOTIFICATION PROCESSING
+    ======================================== */
+
+    .notification-heading
+    button[data-read-all]:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+
+    /* ========================================
+       ACCESSIBLE KEYBOARD FOCUS
+    ======================================== */
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    [tabindex="0"]:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+    }
+
+
+    /* ========================================
+       ACCESSIBLE SELECTED OPTIONS
+    ======================================== */
+
+    .payment-choice:focus-within,
+    .reservation-choice-grid label:focus-within,
+    .vehicle-photo-slot:focus-within {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+    }
+
+
+    /* ========================================
+       ACTIVE NAVIGATION
+    ======================================== */
+
+    nav a[aria-current="page"] {
+        font-weight: 700;
+    }
+
+
+    /* ========================================
+       REDUCED MOTION SUPPORT
+    ======================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        button.ui-button-processing::before,
+        .booking-availability.checking::before {
+            animation: none;
+        }
+
+        .ui-button-processing {
+            transition: none;
+        }
+
+    }
+
+}

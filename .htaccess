@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(mail_config.*\.php|db\.php|README\.txt|.*\.sql)$">
+    Require all denied
+</FilesMatch>

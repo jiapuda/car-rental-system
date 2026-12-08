@@ -1,0 +1,635 @@
+/* ========================================
+   CAR RENTAL SYSTEM
+   VEHICLE MANAGEMENT MODALS
+   BLACK AND GOLD THEME
+======================================== */
+
+
+/* ========================================
+   MANAGE CARS PAGE HEADER
+======================================== */
+
+.admin-manage-cars .admin-vehicle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.admin-vehicle-header h1 {
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.admin-vehicle-header p {
+    color: #bdbdbd;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* ========================================
+   ADD NEW CAR BUTTON
+======================================== */
+
+.admin-manage-cars .admin-add-car-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    min-height: 44px;
+    padding: 12px 22px;
+    margin: 0;
+    background: #ffd700;
+    color: #000000;
+    border: 1px solid #ffd700;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+.admin-manage-cars .admin-add-car-button:hover {
+    background: #ffcc00;
+    border-color: #ffcc00;
+    transform: none;
+}
+
+.admin-car-empty .admin-add-car-button {
+    margin-top: 18px;
+}
+
+
+/* ========================================
+   REGISTERED VEHICLES
+======================================== */
+
+.admin-manage-cars .admin-car-list-heading {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.admin-manage-cars .admin-car-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+    width: 100%;
+}
+
+.admin-car-grid .admin-car-card {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   EDIT CAR DETAILS BUTTON
+======================================== */
+
+.admin-car-actions
+button.admin-car-edit-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 42px;
+    margin: 0;
+    padding: 10px 8px;
+    background: transparent;
+    color: #ffd700;
+    border: 1px solid #ffd700;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+}
+
+.admin-car-actions
+button.admin-car-edit-button:hover {
+    background: rgba(255, 215, 0, 0.08);
+    color: #ffd700;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* ========================================
+   MODAL CONTAINER
+======================================== */
+
+dialog.vehicle-modal {
+    position: fixed;
+    inset: 0;
+    width: min(1000px, calc(100% - 40px));
+    max-width: calc(100% - 40px);
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    background: #141414;
+    color: #ffffff;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 20px;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.65);
+    overflow: auto;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+dialog.vehicle-modal:not([open]) {
+    display: none !important;
+}
+
+dialog.vehicle-modal[open] {
+    display: block;
+    animation: vehicleModalOpen 0.2s ease;
+}
+
+dialog.vehicle-modal::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+body:has(dialog.vehicle-modal[open]) {
+    overflow: hidden;
+}
+
+
+/* ========================================
+   MODAL OPEN ANIMATION
+======================================== */
+
+@keyframes vehicleModalOpen {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ========================================
+   MODAL HEADER
+======================================== */
+
+.vehicle-modal .vehicle-modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px 28px;
+    background: #141414;
+    border-bottom: 1px solid #333333;
+}
+
+.vehicle-modal-header h2 {
+    margin: 0 0 7px;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.vehicle-modal-header p {
+    margin: 0;
+    color: #bdbdbd;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   MODAL CLOSE BUTTON
+======================================== */
+
+.vehicle-modal
+button.vehicle-modal-close {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    margin: 0;
+    background: #222222;
+    color: #bdbdbd;
+    border: 1px solid #444444;
+    border-radius: 50%;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.vehicle-modal
+button.vehicle-modal-close:hover {
+    background: #333333;
+    color: #ffffff;
+    border-color: #ffd700;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* ========================================
+   MODAL FORM
+======================================== */
+
+.vehicle-modal .car-editor-form {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.vehicle-modal .vehicle-modal-body {
+    padding: 26px 28px;
+}
+
+.vehicle-modal .vehicle-section-heading {
+    color: #ffd700;
+    font-size: 18px;
+    margin: 0 0 18px;
+}
+
+
+/* ========================================
+   CAR INFORMATION GRID
+======================================== */
+
+.vehicle-modal .vehicle-details-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.vehicle-modal .vehicle-details-grid label {
+    min-width: 0;
+    margin: 0;
+    color: #ffd700;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vehicle-modal .vehicle-details-grid input,
+.vehicle-modal .vehicle-details-grid select {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    margin: 8px 0 0;
+    padding: 10px 12px;
+    background: #1c1c1c;
+    color: #ffffff;
+    border: 1px solid #383838;
+    border-radius: 9px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.vehicle-modal .vehicle-details-grid input:focus,
+.vehicle-modal .vehicle-details-grid select:focus {
+    outline: none;
+    border-color: #ffd700;
+}
+
+
+/* ========================================
+   CAR PHOTO SECTION
+======================================== */
+
+.vehicle-modal .vehicle-photo-section {
+    margin: 26px 0 0;
+    padding-top: 22px;
+    border-top: 1px solid #333333;
+}
+
+.vehicle-modal .vehicle-photo-section h3 {
+    color: #ffd700;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.vehicle-modal .vehicle-photo-description {
+    color: #bdbdbd;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+
+/* ========================================
+   FOUR PHOTO UPLOAD SLOTS
+======================================== */
+
+.vehicle-modal .vehicle-photo-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+}
+
+.vehicle-modal .vehicle-photo-slot {
+    min-width: 0;
+    padding: 12px;
+    background: #1b1b1b;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.vehicle-modal .vehicle-photo-slot.photo-selected {
+    border-color: #ffd700;
+}
+
+.vehicle-modal .vehicle-photo-slot h4 {
+    color: #ffffff;
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.vehicle-modal .vehicle-photo-frame {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #222222;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.vehicle-modal .vehicle-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.vehicle-modal .vehicle-photo-frame [hidden] {
+    display: none !important;
+}
+
+.vehicle-modal
+label.vehicle-photo-button {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 6px;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.vehicle-modal .vehicle-photo-filename {
+    font-size: 11px;
+}
+
+.vehicle-modal .vehicle-photo-note {
+    color: #999999;
+    font-size: 12px;
+    margin: 15px 0 0;
+}
+
+
+/* ========================================
+   MODAL FOOTER
+======================================== */
+
+.vehicle-modal .vehicle-modal-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 28px;
+    background: #141414;
+    border-top: 1px solid #333333;
+}
+
+
+/* ========================================
+   CANCEL BUTTON
+======================================== */
+
+.vehicle-modal
+button.vehicle-modal-cancel {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    min-width: 110px;
+    min-height: 44px;
+    padding: 10px 20px;
+    margin: 0;
+    background: transparent;
+    color: #bdbdbd;
+    border: 1px solid #444444;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vehicle-modal
+button.vehicle-modal-cancel:hover {
+    color: #ffd700;
+    border-color: #ffd700;
+    background: transparent;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* ========================================
+   SAVE BUTTON
+======================================== */
+
+.vehicle-modal
+button.vehicle-modal-save {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    min-width: 145px;
+    min-height: 44px;
+    padding: 10px 22px;
+    margin: 0;
+    background: #ffd700;
+    color: #000000;
+    border: 1px solid #ffd700;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.vehicle-modal
+button.vehicle-modal-save:hover {
+    background: #ffcc00;
+    border-color: #ffcc00;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.vehicle-modal button:focus-visible,
+.admin-manage-cars button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .admin-manage-cars .admin-car-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 900px) {
+
+    .vehicle-modal .vehicle-details-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .vehicle-modal .vehicle-photo-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 760px) {
+
+    .admin-manage-cars .admin-car-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .admin-manage-cars .admin-vehicle-header {
+        align-items: flex-start;
+    }
+
+    .admin-vehicle-header h1 {
+        font-size: 25px;
+    }
+
+    dialog.vehicle-modal {
+        width: calc(100% - 24px);
+        max-width: calc(100% - 24px);
+        border-radius: 14px;
+    }
+
+    .vehicle-modal .vehicle-modal-header {
+        padding: 18px;
+    }
+
+    .vehicle-modal .vehicle-modal-body {
+        padding: 18px;
+    }
+
+    .vehicle-modal .vehicle-modal-footer {
+        padding: 16px 18px;
+    }
+
+    .vehicle-modal-header h2 {
+        font-size: 21px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .vehicle-modal .vehicle-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vehicle-modal .vehicle-photo-grid {
+        gap: 10px;
+    }
+
+    .vehicle-modal .vehicle-photo-slot {
+        padding: 9px;
+    }
+
+    .vehicle-modal
+    label.vehicle-photo-button {
+        font-size: 11px;
+    }
+
+    .vehicle-modal
+    button.vehicle-modal-cancel,
+
+    .vehicle-modal
+    button.vehicle-modal-save {
+        flex: 1;
+        min-width: 0;
+        padding: 10px;
+    }
+}
+
+
+@media (max-width: 350px) {
+
+    .vehicle-modal .vehicle-photo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    dialog.vehicle-modal[open] {
+        animation: none;
+    }
+}
+
+
+/* ========================================
+   PRINT
+======================================== */
+
+@media print {
+
+    dialog.vehicle-modal,
+    .admin-add-car-button,
+    .admin-car-actions {
+        display: none !important;
+    }
+}

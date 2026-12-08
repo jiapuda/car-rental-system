@@ -1,0 +1,14 @@
+mail_config.php
+.env
+.env.local
+*.log
+*.bak
+*.backup
+*.tmp
+*- Copy.*
+* - Copy.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,132 @@
+.notification-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+}
+
+.notification-widget {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.notification-widget [hidden] {
+    display: none !important;
+}
+
+.notification-widget .notification-toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    background: #181818;
+    color: #ffd700;
+    border: 1px solid #514500;
+    border-radius: 12px;
+}
+
+.notification-widget .notification-count {
+    position: absolute;
+    top: -6px;
+    right: -7px;
+    background: #ffd700;
+    color: #000;
+    border-radius: 20px;
+    min-width: 21px;
+    padding: 1px 5px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.notification-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    width: min(380px, calc(100vw - 32px));
+    background: #151515;
+    border: 1px solid #514500;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px #0009;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.notification-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 15px;
+    border-bottom: 1px solid #333;
+}
+
+.notification-heading strong {
+    font-size: 18px;
+}
+
+.notification-heading button {
+    background: transparent;
+    color: #ffd700;
+    font-size: 12px;
+    padding: 6px;
+    margin: 0;
+    box-shadow: none;
+    transform: none;
+}
+
+.notification-panel [data-notification-list] {
+    max-height: 380px;
+    overflow: auto;
+    padding: 8px;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.notification-panel .notification-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    border-bottom: 1px solid #333;
+    font-size: 14px;
+    font-weight: 400;
+    color: #fff;
+    overflow-wrap: anywhere;
+}
+
+.notification-item.unread {
+    background: #ffd7000d;
+    border-left: 3px solid #ffd700;
+}
+
+.notification-item strong {
+    font-size: 15px;
+    color: #ffd700;
+}
+
+.notification-item span {
+    font-size: 13px;
+    color: #ddd;
+}
+
+.notification-item small {
+    font-size: 11px;
+    color: #aaa;
+}
+
+@media (max-width: 700px) {
+    .notification-panel {
+        position: fixed;
+        top: 80px;
+        right: 16px;
+    }
+}
+
+@media print {
+    .notification-widget {
+        display: none !important;
+    }
+}
